@@ -1019,6 +1019,14 @@
 </head>
 <body>
     <div id="root"></div>
+    <div id="fb-root"></div>
+
+    <script>
+        window.fbAsyncInit = function() {
+            FB.init({ appId: '193371630690887', cookie: true, xfbml: false, version: 'v21.0' });
+        };
+    </script>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
 
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -1027,6 +1035,95 @@
     <script type="text/babel">
         // ====== STATE MANAGEMENT ======
         const STORAGE_KEY = 'wetique_data';
+
+        // ====== FACEBOOK API HELPERS ======
+        function fbAPI(path, params) {
+            return new Promise((resolve, reject) => {
+                FB.api(path, params, (response) => {
+                    if (response && !response.error) resolve(response);
+                    else reject(new Error(response?.error?.message || 'Facebook API error'));
+                });
+            });
+        }
+
+        async function fbAPIAll(path, params) {
+            let allData = [];
+            let after = null;
+            let hasMore = true;
+            let pages = 0;
+            while (hasMore && pages < 5) {
+                const q = { ...params, limit: 200 };
+                if (after) q.after = after;
+                const resp = await fbAPI(path, q);
+                allData = [...allData, ...(resp.data || [])];
+                after = resp.paging?.cursors?.after || null;
+                hasMore = !!(resp.paging?.next && after);
+                pages++;
+            }
+            return allData;
+        }
+
+        function categorizeFBPage(category) {
+            if (!category) return null;
+            const c = category.toLowerCase();
+            if (c.includes('movie') || c.includes('film') || c.includes('cinema') || c.includes('tv show') || c.includes('television') || c.includes('streaming')) return 'movie';
+            if (c.includes('music') || c.includes('musician') || c.includes('band') || c.includes('record label') || c.includes('record company') || c.includes('dj') || c.includes('rapper') || c.includes('singer') || c.includes('songwriter') || c.includes('artist') || c.includes('album')) return 'music';
+            if (c.includes('book') || c.includes('author') || c.includes('publisher') || c.includes('writer') || c.includes('library') || c.includes('literary')) return 'book';
+            if (c.includes('restaurant') || c.includes('food') || c.includes('cafe') || c.includes('bar') || c.includes('bakery') || c.includes('pizza') || c.includes('burger') || c.includes('sushi') || c.includes('dining') || c.includes('bistro') || c.includes('kitchen') || c.includes('eatery') || c.includes('brewery')) return 'restaurant';
+            return null;
+        }
+
+        async function doFetchFBData(setStatus, setError, onLogin) {
+            try {
+                setStatus('Getting your profile...');
+                const meData = await fbAPI('/me', { fields: 'name,id,picture.type(large)' });
+
+                setStatus('Importing your liked pages...');
+                const allLikes = await fbAPIAll('/me/likes', { fields: 'name,category' });
+
+                setStatus('Finding your friends...');
+                const friendsResp = await fbAPI('/me/friends', { fields: 'name,id,picture.type(square)' });
+
+                const movies = [], books = [], music = [], restaurants = [];
+                allLikes.forEach((page) => {
+                    const type = categorizeFBPage(page.category);
+                    if (!type) return;
+                    const item = {
+                        id: `fb-${page.id}`,
+                        title: page.name,
+                        type,
+                        category: { movie: 'Movies', book: 'Books', music: 'Music', restaurant: 'Restaurants' }[type],
+                        fbCategory: page.category
+                    };
+                    if (type === 'movie') movies.push(item);
+                    else if (type === 'book') books.push(item);
+                    else if (type === 'music') music.push(item);
+                    else if (type === 'restaurant') restaurants.push(item);
+                });
+
+                const friends = (friendsResp.data || []).map(f => ({
+                    id: `fb-friend-${f.id}`,
+                    name: f.name,
+                    weight: 'positive',
+                    avatar: f.name[0].toUpperCase(),
+                    fbId: f.id,
+                    fbPicture: f.picture?.data?.url
+                }));
+
+                const user = {
+                    id: meData.id,
+                    name: meData.name,
+                    avatar: meData.name[0].toUpperCase(),
+                    fbPicture: meData.picture?.data?.url,
+                    points: 0,
+                    level: 1
+                };
+
+                onLogin({ user, movies, books, music, restaurants, friends, totalLikes: allLikes.length });
+            } catch (e) {
+                setError('Error: ' + e.message);
+            }
+        }
 
         const defaultState = {
             user: null,
@@ -1250,13 +1347,29 @@
 
         // ====== COMPONENTS ======
         function AuthScreen({ onLogin }) {
-            const [name, setName] = React.useState('');
+            const [loading, setLoading] = React.useState(false);
+            const [status, setStatus] = React.useState('');
+            const [error, setError] = React.useState(null);
 
-            const handleSubmit = (e) => {
-                e.preventDefault();
-                if (name.trim()) {
-                    onLogin(name.trim());
+            const handleFBLogin = () => {
+                if (typeof FB === 'undefined') {
+                    setError('Facebook SDK not loaded yet — please wait a moment and try again.');
+                    return;
                 }
+                setLoading(true);
+                setError(null);
+                FB.login((response) => {
+                    if (response.authResponse) {
+                        doFetchFBData(
+                            (s) => setStatus(s),
+                            (e) => { setError(e); setLoading(false); },
+                            (data) => { setLoading(false); onLogin(data); }
+                        );
+                    } else {
+                        setLoading(false);
+                        setError('Login was cancelled or not authorized.');
+                    }
+                }, { scope: 'user_likes,user_friends' });
             };
 
             return (
@@ -1264,21 +1377,40 @@
                     <div className="auth-card">
                         <h1>👋 WeTique</h1>
                         <p>Find Better Things Faster</p>
-                        <form onSubmit={handleSubmit}>
-                            <div className="form-group">
-                                <label>Your Name</label>
-                                <input
-                                    type="text"
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                    placeholder="Enter your name"
-                                    autoFocus
-                                />
-                            </div>
-                            <button type="submit" className="auth-button">
-                                Let's Get Started
-                            </button>
-                        </form>
+                        <p style={{ margin: '1rem 0', color: '#666', fontSize: '0.9rem', lineHeight: '1.5' }}>
+                            Connect with Facebook to import your liked pages — movies, music, books, and restaurants — and see personalized recommendations based on your friends' taste.
+                        </p>
+                        <button
+                            onClick={handleFBLogin}
+                            disabled={loading}
+                            style={{
+                                background: loading ? '#5a9ef5' : '#1877F2',
+                                color: 'white',
+                                border: 'none',
+                                borderRadius: '8px',
+                                padding: '0.875rem 1.5rem',
+                                fontSize: '1rem',
+                                fontWeight: '600',
+                                cursor: loading ? 'not-allowed' : 'pointer',
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.5rem',
+                                transition: 'background 0.2s'
+                            }}
+                        >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" style={{ flexShrink: 0 }}>
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            {loading ? (status || 'Connecting...') : 'Continue with Facebook'}
+                        </button>
+                        {error && (
+                            <p style={{ color: '#EA4335', marginTop: '1rem', fontSize: '0.85rem' }}>{error}</p>
+                        )}
+                        <p style={{ marginTop: '1rem', fontSize: '0.75rem', color: '#aaa', lineHeight: '1.4' }}>
+                            Everything stays in your browser — no data is sent to any server.
+                        </p>
                     </div>
                 </div>
             );
@@ -1300,7 +1432,11 @@
                                 ⭐ {points} points
                             </div>
                             <div className="user-info">
-                                <div className="user-avatar">{user.avatar}</div>
+                                <div className="user-avatar" style={{ overflow: 'hidden', padding: 0 }}>
+                                    {user.fbPicture
+                                        ? <img src={user.fbPicture} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} alt={user.name} />
+                                        : user.avatar}
+                                </div>
                                 <div className="user-name">{user.name}</div>
                             </div>
                             <button className="logout-btn" onClick={onLogout}>
@@ -1723,10 +1859,21 @@
                 setTimeout(() => setToast(null), 2000);
             };
 
-            const handleLogin = (name) => {
+            const handleLogin = (fbData) => {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                const existing = stored ? JSON.parse(stored) : {};
+                const demo = getInitialData();
                 const newState = {
-                    ...appState,
-                    user: { name, avatar: name[0].toUpperCase(), points: 0, level: 1 }
+                    ...demo,
+                    ...existing,
+                    user: fbData.user,
+                    movies: fbData.movies.length > 3 ? fbData.movies : demo.movies,
+                    books: fbData.books.length > 3 ? fbData.books : demo.books,
+                    music: fbData.music.length > 3 ? fbData.music : demo.music,
+                    restaurants: fbData.restaurants.length > 3 ? fbData.restaurants : demo.restaurants,
+                    friends: fbData.friends.length > 0 ? fbData.friends : (existing.friends || demo.friends),
+                    points: existing.points || 0,
+                    userRatings: existing.userRatings || {}
                 };
                 setAppState(newState);
                 saveData(newState);
@@ -1734,6 +1881,11 @@
             };
 
             const handleLogout = () => {
+                if (typeof FB !== 'undefined') {
+                    FB.getLoginStatus((resp) => {
+                        if (resp.status === 'connected') FB.logout(() => {});
+                    });
+                }
                 localStorage.removeItem(STORAGE_KEY);
                 setAppState(getInitialData());
                 setIsLoggedIn(false);
