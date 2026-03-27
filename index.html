@@ -1,1 +1,1912 @@
-<h1>test2</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeTique - Find Better Things Faster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Brand Colors */
+        :root {
+            --orange: #E85D04;
+            --blue: #1A73E8;
+            --green: #34A853;
+            --red: #EA4335;
+            --light-gray: #f8f9fa;
+            --border: #e0e0e0;
+            --text-light: #666;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        /* Layout */
+        .app {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--light-gray);
+        }
+
+        header {
+            background: white;
+            border-bottom: 2px solid var(--orange);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-title {
+            color: var(--orange);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .logo-tagline {
+            font-size: 0.65rem;
+            color: var(--text-light);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .points-badge {
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .logout-btn {
+            background: var(--light-gray);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #f0f0f0;
+            border-color: #ccc;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Auth Screen */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            padding: 1.5rem;
+        }
+
+        .auth-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .auth-card h1 {
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .auth-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.1);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 93, 4, 0.3);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            transition: all 0.2s;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--orange);
+        }
+
+        .nav-tab.active {
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--orange);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 3px solid var(--orange);
+            background: #fafafa;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: #333;
+        }
+
+        .card-header p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Friends Section */
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .friend-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-left: 4px solid var(--orange);
+        }
+
+        .friend-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .friend-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .friend-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--blue), #42a5f5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .friend-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .friend-rating-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating-btn {
+            padding: 0.5rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rating-btn:hover {
+            border-color: var(--orange);
+            transform: scale(1.05);
+        }
+
+        .rating-btn.selected {
+            border-color: var(--orange);
+            background: rgba(232, 93, 4, 0.1);
+            transform: scale(1.1);
+        }
+
+        .rating-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-align: center;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        .friend-weight {
+            font-size: 0.85rem;
+            color: white;
+            background: var(--orange);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        /* Content Items */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .content-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .content-item:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .content-cover {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-cover.movie {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .content-cover.book {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .content-cover.music {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .content-cover.restaurant {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .content-info {
+            padding: 1rem;
+        }
+
+        .content-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .content-score {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .star {
+            font-size: 0.9rem;
+        }
+
+        .star.full {
+            color: var(--orange);
+        }
+
+        .star.half {
+            color: var(--orange);
+            opacity: 0.5;
+        }
+
+        .star.empty {
+            color: #ddd;
+        }
+
+        .score-value {
+            font-weight: 600;
+            color: var(--orange);
+            font-size: 0.9rem;
+        }
+
+        .content-rating {
+            display: flex;
+            gap: 0.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .emoji-rating {
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.5;
+        }
+
+        .emoji-rating:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .emoji-rating.selected {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        .friends-rated {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            line-height: 1.3;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+            animation: fadeIn 0.2s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--light-gray);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 93, 4, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: #333;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            border-color: #999;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* Forms */
+        .add-friend-form {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .add-friend-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.75rem;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .add-friend-form input:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.1);
+        }
+
+        /* Details Panel */
+        .details-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .details-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .details-cover {
+            width: 120px;
+            height: 160px;
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 1rem;
+            flex-shrink: 0;
+        }
+
+        .details-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .details-info p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-large {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .rating-dimensions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dimension {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .dimension-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .dimension-rating {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--orange);
+        }
+
+        /* Recommendations */
+        .recommendations {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendations h3 {
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .recommendation-text {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .friend-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .friend-badge {
+            background: var(--orange);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Lenses */
+        .lens-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .lens-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        .lens-item {
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .lens-item:last-child {
+            border-bottom: none;
+        }
+
+        .lens-item-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .lens-item-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Search */
+        .search-box {
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.1);
+        }
+
+        .search-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .header-right {
+                width: 100%;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .user-info {
+                flex: 1;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .friends-grid,
+            .content-grid,
+            .search-results {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+
+            .details-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .rating-dimensions {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+            }
+
+            .logo-text {
+                font-size: 0.9rem;
+            }
+
+            .logo-tagline {
+                font-size: 0.55rem;
+            }
+        }
+
+        /* Loading and Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .leaderboard-rank {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--orange), #ff8c42);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+        }
+
+        .leaderboard-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .leaderboard-points {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 1.1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 1rem;
+            background: var(--orange);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            animation: slideInUp 0.3s ease-out;
+            z-index: 2000;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        // ====== STATE MANAGEMENT ======
+        const STORAGE_KEY = 'wetique_data';
+
+        const defaultState = {
+            user: null,
+            friends: [],
+            movies: [],
+            books: [],
+            music: [],
+            restaurants: [],
+            userRatings: {},
+            points: 0,
+            leaderboard: []
+        };
+
+        // Seed demo data
+        const moviesList = [
+            'Inception', 'The Matrix', 'Parasite', 'The Godfather', 'Pulp Fiction',
+            'Interstellar', 'Spirited Away', 'The Dark Knight', 'Forrest Gump', 'Avengers: Endgame',
+            'Dune', 'Oppenheimer', 'Everything Everywhere All at Once', 'CODA', 'Barbie',
+            'The Breakfast Club', 'Jaws', 'E.T.', 'Back to the Future', 'The Shawshank Redemption',
+            'Get Out', 'La La Land', 'Mad Max: Fury Road', 'Arrival', 'Blade Runner 2049',
+            'The Social Network', 'Whiplash', 'Moonlight', 'The Grand Budapest Hotel', 'Knives Out'
+        ];
+
+        const booksList = [
+            'Sapiens', 'Dune', 'Project Hail Mary', 'The Midnight Library', 'Atomic Habits',
+            '1984', 'Educated', 'Thinking Fast and Slow', 'The Selfish Gene', 'Humankind',
+            'Recursion', 'Foundation', 'The Three Body Problem', 'Piranesi', 'Tomorrow and Tomorrow',
+            'The Name of the Wind', 'A Brief History of Time', 'Godel Escher Bach', 'Beloved', 'The Hobbit'
+        ];
+
+        const musicList = [
+            { title: 'OK Computer', artist: 'Radiohead' },
+            { title: 'Random Access Memories', artist: 'Daft Punk' },
+            { title: 'The Dark Side of the Moon', artist: 'Pink Floyd' },
+            { title: 'Abbey Road', artist: 'The Beatles' },
+            { title: 'Thriller', artist: 'Michael Jackson' },
+            { title: 'Nevermind', artist: 'Nirvana' },
+            { title: 'The Eminem Show', artist: 'Eminem' },
+            { title: 'A Night at the Opera', artist: 'Queen' },
+            { title: 'Led Zeppelin IV', artist: 'Led Zeppelin' },
+            { title: 'Purple', artist: 'Prince' },
+            { title: 'BloodSugar SexMagik', artist: 'RHCP' },
+            { title: 'Rumours', artist: 'Fleetwood Mac' },
+            { title: 'Born to Run', artist: 'Bruce Springsteen' },
+            { title: 'The Wall', artist: 'Pink Floyd' },
+            { title: 'Hotel California', artist: 'Eagles' },
+            { title: 'Stadium Arcadium', artist: 'RHCP' },
+            { title: 'Birds of a Feather', artist: 'Billie Eilish' },
+            { title: 'Midnights', artist: 'Taylor Swift' },
+            { title: 'SOS', artist: 'SZA' },
+            { title: 'Renaissance', artist: 'Beyoncé' }
+        ];
+
+        const restaurantsList = [
+            'The French Laundry', 'Noma', 'Eleven Madison Park', 'Alinea', 'Mirazur',
+            'Sushi Saito', 'Sukiyabashi Jiro', 'D.O.M.', 'Geranium', 'Per Se',
+            'Masa', 'La Tour d\'Argent', 'Atelier Koba', 'Momofuku Ko', 'Cote'
+        ];
+
+        const friendNames = [
+            'Alex', 'Jordan', 'Casey', 'Morgan', 'Riley', 'Taylor', 'Avery', 'Sage',
+            'Quinn', 'Blake', 'Sam', 'Drew', 'Casey', 'Phoenix', 'River', 'Bailey',
+            'Charlie', 'Jamie', 'Logan', 'Skylar'
+        ];
+
+        const weightValues = { tastemaker: 4, positive: 3, negative: 1, deflated: 0 };
+
+        function getInitialData() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) return JSON.parse(stored);
+
+            // Generate demo data
+            // Deliberate weight distribution: 5 tastemakers, 8 positive, 5 negative, 2 deflated
+            const weightAssignments = [
+                'tastemaker', 'tastemaker', 'tastemaker', 'tastemaker', 'tastemaker',
+                'positive', 'positive', 'positive', 'positive', 'positive', 'positive', 'positive', 'positive',
+                'negative', 'negative', 'negative', 'negative', 'negative',
+                'deflated', 'deflated'
+            ];
+            const friends = friendNames.map((name, i) => ({
+                id: `friend-${i}`,
+                name,
+                weight: weightAssignments[i],
+                avatar: name[0]
+            }));
+
+            const movies = moviesList.map((title, i) => ({
+                id: `movie-${i}`,
+                title,
+                type: 'movie',
+                category: 'Movies'
+            }));
+
+            const books = booksList.map((title, i) => ({
+                id: `book-${i}`,
+                title,
+                type: 'book',
+                category: 'Books'
+            }));
+
+            const music = musicList.map(({ title, artist }, i) => ({
+                id: `music-${i}`,
+                title: `${title} - ${artist}`,
+                type: 'music',
+                category: 'Music'
+            }));
+
+            const restaurants = restaurantsList.map((title, i) => ({
+                id: `restaurant-${i}`,
+                title,
+                type: 'restaurant',
+                category: 'Restaurants'
+            }));
+
+            // Generate ratings with intentional variance so WeTique scores are meaningful
+            // Some items get mostly positive ratings from tastemakers (high score)
+            // Others get mixed or negative ratings (low score)
+            const userRatings = {};
+            const allItems = [...movies, ...books, ...music, ...restaurants];
+            // Use a seeded pseudo-random for consistency
+            let seed = 42;
+            const seededRandom = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+            allItems.forEach((item, idx) => {
+                userRatings[item.id] = {};
+                // First ~30% of items in each category get high scores (tastemaker favorites)
+                const isHighScorer = (idx % 10) < 3;
+                const isMidScorer = (idx % 10) >= 3 && (idx % 10) < 7;
+
+                friends.forEach(friend => {
+                    if (seededRandom() > 0.45) { // 55% of friends rate each item
+                        let rating;
+                        if (isHighScorer) {
+                            // High scorers: mostly positive, especially from tastemakers
+                            const r = seededRandom();
+                            if (friend.weight === 'tastemaker' || friend.weight === 'positive') {
+                                rating = r < 0.75 ? '😊' : (r < 0.9 ? '😐' : '😟');
+                            } else {
+                                rating = r < 0.5 ? '😊' : (r < 0.8 ? '😐' : '😟');
+                            }
+                        } else if (isMidScorer) {
+                            // Mid scorers: mixed ratings
+                            const r = seededRandom();
+                            rating = r < 0.4 ? '😊' : (r < 0.7 ? '😐' : '😟');
+                        } else {
+                            // Low scorers: mostly negative
+                            const r = seededRandom();
+                            rating = r < 0.2 ? '😊' : (r < 0.5 ? '😐' : '😟');
+                        }
+                        userRatings[item.id][friend.id] = rating;
+                    }
+                });
+            });
+
+            const leaderboard = friends.map(f => ({
+                name: f.name,
+                points: Math.floor(Math.random() * 500) + 100
+            })).sort((a, b) => b.points - a.points);
+
+            return {
+                user: { name: 'Luke', avatar: 'L', points: 0, level: 1 },
+                friends,
+                movies,
+                books,
+                music,
+                restaurants,
+                userRatings,
+                points: 0,
+                leaderboard
+            };
+        }
+
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // ====== ALGORITHM ======
+        function calculateWeTiqueScore(itemId, userRatings, friends) {
+            let totalWeight = 0;
+            let weightedSum = 0;
+
+            const itemRatings = userRatings[itemId] || {};
+
+            friends.forEach(friend => {
+                const rating = itemRatings[friend.id];
+                if (!rating) return;
+
+                const weight = weightValues[friend.weight] || 0;
+                const ratingValue = rating === '😊' ? 1 : (rating === '😐' ? 0.5 : 0);
+
+                weightedSum += weight * ratingValue;
+                totalWeight += weight;
+            });
+
+            if (totalWeight === 0) return 0;
+            const normalized = (weightedSum / totalWeight) * 5;
+            return Math.min(5, Math.max(0, normalized));
+        }
+
+        function getStarRating(score) {
+            const fullStars = Math.floor(score);
+            const hasHalf = score % 1 >= 0.5;
+            const stars = [];
+
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) stars.push('full');
+                else if (i === fullStars && hasHalf) stars.push('half');
+                else stars.push('empty');
+            }
+            return stars;
+        }
+
+        function getRecommendationFriends(itemId, userRatings, friends, limit = 3) {
+            const itemRatings = userRatings[itemId] || {};
+            const friendly = friends
+                .filter(f => itemRatings[f.id] === '😊')
+                .sort((a, b) => weightValues[b.weight] - weightValues[a.weight])
+                .slice(0, limit);
+            return friendly;
+        }
+
+        // ====== COMPONENTS ======
+        function AuthScreen({ onLogin }) {
+            const [name, setName] = React.useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (name.trim()) {
+                    onLogin(name.trim());
+                }
+            };
+
+            return (
+                <div className="auth-container">
+                    <div className="auth-card">
+                        <h1>👋 WeTique</h1>
+                        <p>Find Better Things Faster</p>
+                        <form onSubmit={handleSubmit}>
+                            <div className="form-group">
+                                <label>Your Name</label>
+                                <input
+                                    type="text"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    placeholder="Enter your name"
+                                    autoFocus
+                                />
+                            </div>
+                            <button type="submit" className="auth-button">
+                                Let's Get Started
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            );
+        }
+
+        function Header({ user, points, onLogout }) {
+            return (
+                <header>
+                    <div className="header-content">
+                        <div className="logo">
+                            <div className="logo-circle">🎯</div>
+                            <div className="logo-text">
+                                <div className="logo-title">WeTique</div>
+                                <div className="logo-tagline">Find Better Things Faster</div>
+                            </div>
+                        </div>
+                        <div className="header-right">
+                            <div className="points-badge">
+                                ⭐ {points} points
+                            </div>
+                            <div className="user-info">
+                                <div className="user-avatar">{user.avatar}</div>
+                                <div className="user-name">{user.name}</div>
+                            </div>
+                            <button className="logout-btn" onClick={onLogout}>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </header>
+            );
+        }
+
+        function FriendsTab({ friends, userRatings, onRateFriend, onAddFriend }) {
+            const [newFriendName, setNewFriendName] = React.useState('');
+
+            const handleAddFriend = (e) => {
+                e.preventDefault();
+                if (newFriendName.trim()) {
+                    onAddFriend(newFriendName.trim());
+                    setNewFriendName('');
+                }
+            };
+
+            return (
+                <div>
+                    <div className="card">
+                        <div className="card-header">
+                            <h3>👥 Your Friends</h3>
+                            <p>Rate your friends' taste. Friends aren't equal!</p>
+                        </div>
+                        <div className="card-body">
+                            <form onSubmit={handleAddFriend} className="add-friend-form">
+                                <input
+                                    type="text"
+                                    placeholder="Add a friend by name..."
+                                    value={newFriendName}
+                                    onChange={(e) => setNewFriendName(e.target.value)}
+                                />
+                                <button type="submit" className="btn btn-primary">
+                                    + Add
+                                </button>
+                            </form>
+
+                            <div className="friends-grid">
+                                {friends.map(friend => (
+                                    <div key={friend.id} className="friend-card">
+                                        <div className="friend-header">
+                                            <div className="friend-avatar">{friend.avatar}</div>
+                                            <div className="friend-name">{friend.name}</div>
+                                        </div>
+                                        <div className="friend-rating-selector">
+                                            {[
+                                                { emoji: '😊', label: 'Tastemaker', weight: 'tastemaker' },
+                                                { emoji: '⬆️', label: 'Positive', weight: 'positive' },
+                                                { emoji: '⬇️', label: 'Negative', weight: 'negative' },
+                                                { emoji: '❌', label: 'Deflated', weight: 'deflated' }
+                                            ].map(({ emoji, label, weight }) => (
+                                                <button
+                                                    key={weight}
+                                                    className={`rating-btn ${friend.weight === weight ? 'selected' : ''}`}
+                                                    onClick={() => onRateFriend(friend.id, weight)}
+                                                    title={label}
+                                                >
+                                                    {emoji}
+                                                </button>
+                                            ))}
+                                        </div>
+                                        <div style={{ textAlign: 'center' }}>
+                                            <div className="friend-weight">
+                                                Weight: {weightValues[friend.weight]}x
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function ContentTab({ items, friends, userRatings, category, onRateItem, onSelectItem }) {
+            return (
+                <div>
+                    <div className="content-grid">
+                        {items.map(item => {
+                            const score = calculateWeTiqueScore(item.id, userRatings, friends);
+                            const stars = getStarRating(score);
+                            const userRating = userRatings[item.id]?.[userRatings._currentUser] || null;
+
+                            return (
+                                <div
+                                    key={item.id}
+                                    className="content-item"
+                                    onClick={() => onSelectItem(item)}
+                                    style={{ cursor: 'pointer' }}
+                                >
+                                    <div className={`content-cover ${item.type}`}>
+                                        {item.title.substring(0, 12)}
+                                    </div>
+                                    <div className="content-info">
+                                        <div className="content-title">{item.title}</div>
+                                        <div className="content-score">
+                                            <div className="stars">
+                                                {stars.map((s, i) => (
+                                                    <span key={i} className={`star ${s}`}>★</span>
+                                                ))}
+                                            </div>
+                                            <div className="score-value">
+                                                {score.toFixed(1)}
+                                            </div>
+                                        </div>
+                                        <div className="content-rating">
+                                            {['😊', '😐', '😟'].map(emoji => (
+                                                <span
+                                                    key={emoji}
+                                                    className={`emoji-rating ${userRating === emoji ? 'selected' : ''}`}
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        onRateItem(item.id, emoji);
+                                                    }}
+                                                >
+                                                    {emoji}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            );
+        }
+
+        function ContentDetailModal({ item, friends, userRatings, onClose, onRateItem }) {
+            if (!item) return null;
+
+            const score = calculateWeTiqueScore(item.id, userRatings, friends);
+            const stars = getStarRating(score);
+            const recFriends = getRecommendationFriends(item.id, userRatings, friends, 5);
+            const userRating = userRatings[item.id]?.[userRatings._currentUser] || null;
+
+            const getDimensions = () => {
+                if (item.type === 'book') {
+                    return { 'Mind Expanding': 4, 'Social Impact': 4, 'Sci-Fi': 3 };
+                } else if (item.type === 'movie') {
+                    return { 'Acting': 5, 'Story': 4, 'Visuals': 5 };
+                } else if (item.type === 'music') {
+                    return { 'Lyrics': 4, 'Melody': 5, 'Production': 4 };
+                } else if (item.type === 'restaurant') {
+                    return { 'Cuisine': 5, 'Service': 4, 'Ambiance': 4 };
+                }
+                return {};
+            };
+
+            return (
+                <div className="modal" onClick={onClose}>
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                        <button className="modal-close" onClick={onClose}>✕</button>
+
+                        <div className="details-header">
+                            <div className={`details-cover ${item.type}`}>
+                                {item.title.substring(0, 8)}
+                            </div>
+                            <div className="details-info">
+                                <h2>{item.title}</h2>
+                                <div className="score-display">
+                                    <div className="stars">
+                                        {stars.map((s, i) => (
+                                            <span key={i} className={`star ${s}`}>★</span>
+                                        ))}
+                                    </div>
+                                    <div className="score-large">{score.toFixed(1)}</div>
+                                </div>
+                                <div className="content-rating">
+                                    {['😊', '😐', '😟'].map(emoji => (
+                                        <span
+                                            key={emoji}
+                                            className={`emoji-rating ${userRating === emoji ? 'selected' : ''}`}
+                                            onClick={() => {
+                                                onRateItem(item.id, emoji);
+                                                onClose();
+                                            }}
+                                        >
+                                            {emoji}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="rating-dimensions">
+                            {Object.entries(getDimensions()).map(([label, rating]) => (
+                                <div key={label} className="dimension">
+                                    <div className="dimension-label">{label}</div>
+                                    <div className="dimension-rating">{rating}/5</div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {recFriends.length > 0 && (
+                            <div className="recommendations">
+                                <h3>🎯 Recommended because:</h3>
+                                <div className="recommendation-text">
+                                    These friends loved it and their taste aligns with yours.
+                                </div>
+                                <div className="friend-badges">
+                                    {recFriends.map(f => (
+                                        <div key={f.id} className="friend-badge">
+                                            {f.avatar} {f.name}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        function SearchTab({ items, friends, userRatings, onSelectItem }) {
+            const [query, setQuery] = React.useState('');
+
+            const results = React.useMemo(() => {
+                if (!query.trim()) return [];
+                const q = query.toLowerCase();
+                return items
+                    .filter(item => item.title.toLowerCase().includes(q))
+                    .sort((a, b) => {
+                        const scoreA = calculateWeTiqueScore(a.id, userRatings, friends);
+                        const scoreB = calculateWeTiqueScore(b.id, userRatings, friends);
+                        return scoreB - scoreA;
+                    });
+            }, [query, items, friends, userRatings]);
+
+            return (
+                <div>
+                    <div className="search-box">
+                        <input
+                            type="text"
+                            className="search-input"
+                            placeholder="🔍 Search movies, books, music, restaurants..."
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                            autoFocus
+                        />
+                    </div>
+
+                    {query.trim() && (
+                        <div>
+                            <h3 style={{ marginBottom: '1.5rem', color: '#333' }}>
+                                {results.length} results for "{query}"
+                            </h3>
+                            {results.length > 0 ? (
+                                <div className="search-results">
+                                    {results.map(item => {
+                                        const score = calculateWeTiqueScore(item.id, userRatings, friends);
+                                        const stars = getStarRating(score);
+
+                                        return (
+                                            <div
+                                                key={item.id}
+                                                className="content-item"
+                                                onClick={() => onSelectItem(item)}
+                                                style={{ cursor: 'pointer' }}
+                                            >
+                                                <div className={`content-cover ${item.type}`}>
+                                                    {item.title.substring(0, 12)}
+                                                </div>
+                                                <div className="content-info">
+                                                    <div className="content-title">{item.title}</div>
+                                                    <div className="content-score">
+                                                        <div className="stars">
+                                                            {stars.map((s, i) => (
+                                                                <span key={i} className={`star ${s}`}>★</span>
+                                                            ))}
+                                                        </div>
+                                                        <div className="score-value">{score.toFixed(1)}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            ) : (
+                                <div className="empty-state">
+                                    <div className="empty-state-icon">🔍</div>
+                                    <h3>No results found</h3>
+                                    <p>Try a different search term</p>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function LensesTab({ userRatings, friends }) {
+            const [activeLens, setActiveLens] = React.useState('twitter');
+
+            const demoTweets = [
+                { author: 'Tech Reviewer', text: 'Inception just changed my entire perspective on sci-fi cinema', score: 4.8 },
+                { author: 'Movie Critic', text: 'Parasite is a masterpiece of storytelling and social commentary', score: 4.6 },
+                { author: 'Film Fan', text: 'The Dark Knight remains the best superhero movie ever made', score: 4.4 }
+            ];
+
+            const demoRestaurants = [
+                { name: 'Alinea', score: 4.9, cuisine: 'Modern American' },
+                { name: 'Noma', score: 4.7, cuisine: 'Nordic' },
+                { name: 'The French Laundry', score: 4.8, cuisine: 'French' }
+            ];
+
+            const demoSearch = [
+                { title: 'Inception (2010) - IMDb', score: 4.8 },
+                { title: 'Inception Movie Review - Rotten Tomatoes', score: 4.7 },
+                { title: 'Inception Explained - YouTube', score: 4.2 }
+            ];
+
+            return (
+                <div>
+                    <div className="nav-tabs">
+                        {[
+                            { id: 'twitter', label: '𝕏 Twitter Lens' },
+                            { id: 'yelp', label: '⭐ Yelp Lens' },
+                            { id: 'google', label: '🔍 Google Lens' }
+                        ].map(tab => (
+                            <button
+                                key={tab.id}
+                                className={`nav-tab ${activeLens === tab.id ? 'active' : ''}`}
+                                onClick={() => setActiveLens(tab.id)}
+                            >
+                                {tab.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    {activeLens === 'twitter' && (
+                        <div className="lens-container">
+                            <div className="lens-title">Tweets About Popular Items</div>
+                            {demoTweets.map((tweet, i) => (
+                                <div key={i} className="lens-item">
+                                    <div className="lens-item-title">@{tweet.author}</div>
+                                    <div className="lens-item-meta">{tweet.text}</div>
+                                    <div className="lens-item-meta" style={{ marginTop: '0.5rem' }}>
+                                        WeTique Relevance: ⭐ {tweet.score.toFixed(1)}/5
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {activeLens === 'yelp' && (
+                        <div className="lens-container">
+                            <div className="lens-title">Top Restaurants by WeTique Score</div>
+                            {demoRestaurants.map((rest, i) => (
+                                <div key={i} className="lens-item">
+                                    <div className="lens-item-title">{rest.name}</div>
+                                    <div className="lens-item-meta">{rest.cuisine}</div>
+                                    <div className="lens-item-meta" style={{ marginTop: '0.5rem' }}>
+                                        WeTique Score: ⭐ {rest.score.toFixed(1)}/5
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {activeLens === 'google' && (
+                        <div className="lens-container">
+                            <div className="lens-title">Google Search Results (WeTique Ranked)</div>
+                            {demoSearch.map((result, i) => (
+                                <div key={i} className="lens-item">
+                                    <div className="lens-item-title">{result.title}</div>
+                                    <div className="lens-item-meta">
+                                        WeTique Relevance: ⭐ {result.score.toFixed(1)}/5
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function LeaderboardTab({ leaderboard }) {
+            return (
+                <div>
+                    <div className="card">
+                        <div className="card-header">
+                            <h3>🏆 Points Leaderboard</h3>
+                            <p>Earn points by rating friends, content, and sharing</p>
+                        </div>
+                        <div className="card-body">
+                            <div className="leaderboard">
+                                {leaderboard.map((entry, i) => (
+                                    <div key={i} className="leaderboard-item">
+                                        <div style={{ display: 'flex', alignItems: 'center', flex: 1 }}>
+                                            <div className="leaderboard-rank">#{i + 1}</div>
+                                            <div className="leaderboard-name">{entry.name}</div>
+                                        </div>
+                                        <div className="leaderboard-points">{entry.points} pts</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // ====== MAIN APP ======
+        function App() {
+            const [appState, setAppState] = React.useState(() => getInitialData());
+            const [isLoggedIn, setIsLoggedIn] = React.useState(!!appState.user);
+            const [activeTab, setActiveTab] = React.useState('friends');
+            const [selectedItem, setSelectedItem] = React.useState(null);
+            const [toast, setToast] = React.useState(null);
+
+            const showToast = (message) => {
+                setToast(message);
+                setTimeout(() => setToast(null), 2000);
+            };
+
+            const handleLogin = (name) => {
+                const newState = {
+                    ...appState,
+                    user: { name, avatar: name[0].toUpperCase(), points: 0, level: 1 }
+                };
+                setAppState(newState);
+                saveData(newState);
+                setIsLoggedIn(true);
+            };
+
+            const handleLogout = () => {
+                localStorage.removeItem(STORAGE_KEY);
+                setAppState(getInitialData());
+                setIsLoggedIn(false);
+            };
+
+            const handleRateFriend = (friendId, weight) => {
+                const newState = {
+                    ...appState,
+                    friends: appState.friends.map(f =>
+                        f.id === friendId ? { ...f, weight } : f
+                    ),
+                    points: appState.points + 10
+                };
+                setAppState(newState);
+                saveData(newState);
+                showToast('✨ +10 points for rating a friend!');
+            };
+
+            const handleAddFriend = (name) => {
+                const newFriend = {
+                    id: `friend-${Date.now()}`,
+                    name,
+                    weight: 'positive',
+                    avatar: name[0].toUpperCase()
+                };
+                const newState = {
+                    ...appState,
+                    friends: [...appState.friends, newFriend]
+                };
+                setAppState(newState);
+                saveData(newState);
+                showToast(`✨ ${name} added!`);
+            };
+
+            const handleRateItem = (itemId, emoji) => {
+                const newUserRatings = { ...appState.userRatings };
+                if (!newUserRatings[itemId]) newUserRatings[itemId] = {};
+                newUserRatings[itemId][appState.user.id] = emoji;
+
+                const newState = {
+                    ...appState,
+                    userRatings: newUserRatings,
+                    points: appState.points + 5
+                };
+                setAppState(newState);
+                saveData(newState);
+                showToast('✨ +5 points for rating!');
+            };
+
+            const allItems = [...appState.movies, ...appState.books, ...appState.music, ...appState.restaurants];
+            const contentWithRatings = {
+                ...appState.userRatings,
+                _currentUser: appState.user.id
+            };
+
+            if (!isLoggedIn) {
+                return <AuthScreen onLogin={handleLogin} />;
+            }
+
+            return (
+                <div className="app">
+                    <Header user={appState.user} points={appState.points} onLogout={handleLogout} />
+                    <main>
+                        <div className="nav-tabs">
+                            {[
+                                { id: 'friends', label: '👥 Friends' },
+                                { id: 'movies', label: '🎬 Movies' },
+                                { id: 'books', label: '📚 Books' },
+                                { id: 'music', label: '🎧 Music' },
+                                { id: 'restaurants', label: '🍽️ Restaurants' },
+                                { id: 'search', label: '🔍 Search' },
+                                { id: 'lenses', label: '✨ Lenses' },
+                                { id: 'leaderboard', label: '🏆 Leaderboard' }
+                            ].map(tab => (
+                                <button
+                                    key={tab.id}
+                                    className={`nav-tab ${activeTab === tab.id ? 'active' : ''}`}
+                                    onClick={() => setActiveTab(tab.id)}
+                                >
+                                    {tab.label}
+                                </button>
+                            ))}
+                        </div>
+
+                        {activeTab === 'friends' && (
+                            <FriendsTab
+                                friends={appState.friends}
+                                userRatings={contentWithRatings}
+                                onRateFriend={handleRateFriend}
+                                onAddFriend={handleAddFriend}
+                            />
+                        )}
+
+                        {activeTab === 'movies' && (
+                            <ContentTab
+                                items={appState.movies}
+                                friends={appState.friends}
+                                userRatings={contentWithRatings}
+                                category="Movies"
+                                onRateItem={handleRateItem}
+                                onSelectItem={setSelectedItem}
+                            />
+                        )}
+
+                        {activeTab === 'books' && (
+                            <ContentTab
+                                items={appState.books}
+                                friends={appState.friends}
+                                userRatings={contentWithRatings}
+                                category="Books"
+                                onRateItem={handleRateItem}
+                                onSelectItem={setSelectedItem}
+                            />
+                        )}
+
+                        {activeTab === 'music' && (
+                            <ContentTab
+                                items={appState.music}
+                                friends={appState.friends}
+                                userRatings={contentWithRatings}
+                                category="Music"
+                                onRateItem={handleRateItem}
+                                onSelectItem={setSelectedItem}
+                            />
+                        )}
+
+                        {activeTab === 'restaurants' && (
+                            <ContentTab
+                                items={appState.restaurants}
+                                friends={appState.friends}
+                                userRatings={contentWithRatings}
+                                category="Restaurants"
+                                onRateItem={handleRateItem}
+                                onSelectItem={setSelectedItem}
+                            />
+                        )}
+
+                        {activeTab === 'search' && (
+                            <SearchTab
+                                items={allItems}
+                                friends={appState.friends}
+                                userRatings={contentWithRatings}
+                                onSelectItem={setSelectedItem}
+                            />
+                        )}
+
+                        {activeTab === 'lenses' && (
+                            <LensesTab userRatings={contentWithRatings} friends={appState.friends} />
+                        )}
+
+                        {activeTab === 'leaderboard' && (
+                            <LeaderboardTab leaderboard={appState.leaderboard} />
+                        )}
+                    </main>
+
+                    {selectedItem && (
+                        <ContentDetailModal
+                            item={selectedItem}
+                            friends={appState.friends}
+                            userRatings={contentWithRatings}
+                            onClose={() => setSelectedItem(null)}
+                            onRateItem={handleRateItem}
+                        />
+                    )}
+
+                    {toast && (
+                        <div className="toast">{toast}</div>
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
